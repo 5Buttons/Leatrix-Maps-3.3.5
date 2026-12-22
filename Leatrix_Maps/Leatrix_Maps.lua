@@ -1,6 +1,6 @@
 
 	----------------------------------------------------------------------
-	-- 	Leatrix Maps 3.5.44 - WoW 3.3.5a Backport by Fivebuttons
+	-- 	Leatrix Maps 3.5.45 - WoW 3.3.5a Backport by Fivebuttons
 	----------------------------------------------------------------------
 
 	-- 10:Func, 20:Comm, 30:Evnt, 40:Panl
@@ -13,7 +13,7 @@
 	_G.LeaMapsLC = LeaMapsLC  -- expose for Reveal.lua and other modules
 
 	-- Version
-	LeaMapsLC["AddonVer"] = "3.5.44"
+	LeaMapsLC["AddonVer"] = "3.5.45"
 
 	-- Get locale table
 	local void, Leatrix_Maps = ...
