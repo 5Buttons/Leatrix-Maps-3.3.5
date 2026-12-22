@@ -720,21 +720,21 @@
 			-- Zone name -> {minLevel, maxLevel[, minFish]}
 			local zoneData = {
 				-- Cities / no-level zones (minLevel=0 → always gray)
-				["Moonglade"]                = {0,  0},
-				["Ironforge"]                = {0,  80},
+				["Moonglade"]                = {0,  0,  "205"},
+				["Ironforge"]                = {0,  80,  "1"},
 				["Silvermoon City"]          = {0,  80},
-				["Stormwind City"]           = {0,  80},
-				["Undercity"]                = {0,  80},
-				["Darnassus"]                = {0,  80},
-				["Orgrimmar"]                = {0,  80},
+				["Stormwind City"]           = {0,  80,  "1"},
+				["Undercity"]                = {0,  80,  "1"},
+				["Darnassus"]                = {0,  80,  "1"},
+				["Orgrimmar"]                = {0,  80,  "1"},
 				["The Exodar"]               = {0,  80},
-				["Thunder Bluff"]            = {0,  80},
+				["Thunder Bluff"]            = {0,  80,  "1"},
 				["Shattrath City"]           = {0,  80},
 				["Dalaran"]                  = {0,  80},
 				-- Eastern Kingdoms
 				["Dun Morogh"]               = {1,  10,  "1"},
 				["Elwynn Forest"]            = {1,  10,  "1"},
-				["Eversong Woods"]           = {1,  10},
+				["Eversong Woods"]           = {1,  10,  "1"},
 				["Tirisfal Glades"]          = {1,  10,  "1"},
 				["Ghostlands"]               = {10, 20,  "1"},
 				["Loch Modan"]               = {10, 20,  "1"},
@@ -749,10 +749,10 @@
 				["Badlands"]                 = {35, 45},
 				["Swamp of Sorrows"]         = {35, 45,  "130"},
 				["Searing Gorge"]            = {43, 50},
-				["The Hinterlands"]          = {45, 50},
+				["The Hinterlands"]          = {45, 50,  "205"},
 				["Blasted Lands"]            = {45, 55},
 				["Burning Steppes"]          = {50, 58,  "330"},
-				["Western Plaguelands"]      = {51, 58,  "330"},
+				["Western Plaguelands"]      = {51, 58,  "205"},
 				["Blackrock Mountain"]       = {52, 60},
 				["Eastern Plaguelands"]      = {53, 60,  "330"},
 				["Deadwind Pass"]            = {55, 60,  "330"},
@@ -780,12 +780,12 @@
 				["Silithus"]                 = {55, 60,  "330"},
 				["Winterspring"]             = {53, 60,  "330"},
 				-- Outland
-				["Hellfire Peninsula"]       = {58, 63,  "305 (355)"},
-				["Zangarmarsh"]              = {60, 64},
+				["Hellfire Peninsula"]       = {58, 63,  "280"},
+				["Zangarmarsh"]              = {60, 64,  "305 (355)"},
 				["Terokkar Forest"]          = {62, 65,  "355 (405)"},
-				["Nagrand"]                  = {64, 67,  "280"},
+				["Nagrand"]                  = {64, 67,  "280 (380) (395)"},
 				["Blade's Edge Mountains"]   = {65, 68},
-				["Netherstorm"]              = {67, 70},
+				["Netherstorm"]              = {67, 70,  "380"},
 				["Shadowmoon Valley"]        = {67, 70,  "280"},
 				-- Northrend
 				["Borean Tundra"]            = {68, 72,  "380 (475)"},
@@ -1493,9 +1493,10 @@
 			local function PositionPin(pin)
 				local zoom = WorldMapDetailFrame:GetScale()
 				if not zoom or zoom <= 0 then zoom = 1 end
-				pin:SetScale(1 / zoom)
+				local scale = LeaMapsLC["PoiIconSize"] / 100 / zoom
+				pin:SetScale(scale)
 				pin:ClearAllPoints()
-				pin:SetPoint("CENTER", WorldMapDetailFrame, "TOPLEFT", pin.px * zoom, pin.py * zoom)
+				pin:SetPoint("CENTER", WorldMapDetailFrame, "TOPLEFT", pin.px / scale, pin.py / scale)
 			end
 
 			local function RescaleAllPins()
@@ -1523,20 +1524,17 @@
 					local pType = pinInfo[1]
 					local show = false
 
-					if LeaMapsLC["ShowDungeonIcons"] == "On" and (pType == "Dungeon" or pType == "Raid" or pType == "Dunraid") then
-						show = true
-					elseif LeaMapsLC["ShowTravelPoints"] == "On" and playerFaction == "Alliance" and (pType == "FlightA" or pType == "FlightN" or pType == "TravelA" or pType == "TravelN") then
-						show = true
-					elseif LeaMapsLC["ShowTravelPoints"] == "On" and playerFaction == "Horde" and (pType == "FlightH" or pType == "FlightN" or pType == "TravelH" or pType == "TravelN") then
-						show = true
-					elseif LeaMapsLC["ShowTravelOpposing"] == "On" and playerFaction == "Alliance" and (pType == "FlightH" or pType == "TravelH") then
-						show = true
-					elseif LeaMapsLC["ShowTravelOpposing"] == "On" and playerFaction == "Horde" and (pType == "FlightA" or pType == "TravelA") then
-						show = true
-					elseif LeaMapsLC["ShowSpiritHealers"] == "On" and pType == "Spirit" then
-						show = true
-					elseif LeaMapsLC["ShowZoneCrossings"] == "On" and pType == "Arrow" then
-						show = true
+					if pType == "Dungeon" or pType == "Raid" or pType == "Dunraid" then
+						show = LeaMapsLC["ShowDungeonIcons"] == "On"
+					elseif pType == "Spirit" then
+						show = LeaMapsLC["ShowSpiritHealers"] == "On"
+					elseif pType == "Arrow" then
+						show = LeaMapsLC["ShowZoneCrossings"] == "On"
+					else
+						-- Only portals have a description, boats, zeppelins and trams don't
+						local filter = pType:find("^Flight") and "ShowFlightPoints" or pinInfo[5] and "ShowPortals" or "ShowBoatZeppTram"
+						local side = pType:sub(-1)
+						show = LeaMapsLC[filter] == "On" and (side == "N" or side == playerFaction:sub(1, 1) or LeaMapsLC["ShowTravelOpposing"] == "On")
 					end
 
 					if show then
@@ -1617,7 +1615,7 @@
 						end
 						-- Store data on pin (name used by WorldMapPOI_OnEnter)
 						pin.name = nameText
-						pin.description = nil
+						pin.description = pinInfo[5]
 						pin.zoneCrossingMapID = (pType == "Arrow") and pinInfo[13] or nil
 
 						-- Tooltip and glow handled by Blizzard's WorldMapPOI handlers
@@ -1654,10 +1652,13 @@
 			local poiFrame = LeaMapsLC:CreatePanel("Show points of interest", "poiFrame")
 			LeaMapsLC:MakeTx(poiFrame, "Settings", 16, -72)
 			LeaMapsLC:MakeCB(poiFrame, "ShowDungeonIcons", "Show dungeons and raids", 16, -92, false, "If checked, dungeons and raids will be shown.")
-			LeaMapsLC:MakeCB(poiFrame, "ShowTravelPoints", "Show travel points for same faction", 16, -112, false, "If checked, travel points for the same faction will be shown.")
-			LeaMapsLC:MakeCB(poiFrame, "ShowTravelOpposing", "Show travel points for opposing faction", 16, -132, false, "If checked, travel points for the opposing faction will be shown.")
-			LeaMapsLC:MakeCB(poiFrame, "ShowZoneCrossings", "Show zone crossings", 16, -152, false, "If checked, zone crossings will be shown.")
-			LeaMapsLC:MakeCB(poiFrame, "ShowSpiritHealers", "Show spirit healers", 16, -172, false, "If checked, spirit healers will be shown.")
+			LeaMapsLC:MakeCB(poiFrame, "ShowFlightPoints", "Show flight points", 16, -112, false, "If checked, flight points will be shown.")
+			LeaMapsLC:MakeCB(poiFrame, "ShowBoatZeppTram", "Show boats, zeppelins and trams", 16, -132, false, "If checked, boat harbors, zeppelin towers and tram stations will be shown.")
+			LeaMapsLC:MakeCB(poiFrame, "ShowPortals", "Show portals", 16, -152, false, "If checked, portals will be shown.")
+			LeaMapsLC:MakeCB(poiFrame, "ShowZoneCrossings", "Show zone crossings", 16, -172, false, "If checked, zone crossings will be shown.")
+			LeaMapsLC:MakeCB(poiFrame, "ShowSpiritHealers", "Show spirit healers", 16, -192, false, "If checked, spirit healers will be shown.")
+			LeaMapsLC:MakeCB(poiFrame, "ShowTravelOpposing", "Include opposing faction", 16, -232, false, "If checked, points of interest belonging to the opposing faction will be shown.|n|nThis applies to flight points, boats, zeppelins and trams, and portals.")
+			LeaMapsLC:MakeSL(poiFrame, "PoiIconSize", "Icon Size", "Drag to set the size of the points of interest.", 50, 200, 10, 36, -292, "%.0f%%")
 
 			local function SetPointsOfInterest()
 				RefreshPOI()
@@ -1665,7 +1666,10 @@
 
 			LeaMapsCB["ShowPointsOfInterest"]:HookScript("OnClick", SetPointsOfInterest)
 			LeaMapsCB["ShowDungeonIcons"]:HookScript("OnClick", SetPointsOfInterest)
-			LeaMapsCB["ShowTravelPoints"]:HookScript("OnClick", SetPointsOfInterest)
+			LeaMapsCB["ShowFlightPoints"]:HookScript("OnClick", SetPointsOfInterest)
+			LeaMapsCB["ShowBoatZeppTram"]:HookScript("OnClick", SetPointsOfInterest)
+			LeaMapsCB["ShowPortals"]:HookScript("OnClick", SetPointsOfInterest)
+			LeaMapsCB["PoiIconSize"]:HookScript("OnValueChanged", RescaleAllPins)
 			LeaMapsCB["ShowTravelOpposing"]:HookScript("OnClick", SetPointsOfInterest)
 			LeaMapsCB["ShowSpiritHealers"]:HookScript("OnClick", SetPointsOfInterest)
 			LeaMapsCB["ShowZoneCrossings"]:HookScript("OnClick", SetPointsOfInterest)
@@ -1676,7 +1680,10 @@
 			end)
 			poiFrame.r:HookScript("OnClick", function()
 				LeaMapsLC["ShowDungeonIcons"] = "On"
-				LeaMapsLC["ShowTravelPoints"] = "On"
+				LeaMapsLC["ShowFlightPoints"] = "On"
+				LeaMapsLC["ShowBoatZeppTram"] = "On"
+				LeaMapsLC["ShowPortals"] = "On"
+				LeaMapsLC["PoiIconSize"] = 100
 				LeaMapsLC["ShowTravelOpposing"] = "Off"
 				LeaMapsLC["ShowSpiritHealers"] = "Off"
 				LeaMapsLC["ShowZoneCrossings"] = "On"
@@ -1686,7 +1693,10 @@
 			LeaMapsCB["ShowPointsOfInterestBtn"]:HookScript("OnClick", function()
 				if IsShiftKeyDown() and IsControlKeyDown() then
 					LeaMapsLC["ShowDungeonIcons"] = "On"
-					LeaMapsLC["ShowTravelPoints"] = "On"
+					LeaMapsLC["ShowFlightPoints"] = "On"
+					LeaMapsLC["ShowBoatZeppTram"] = "On"
+					LeaMapsLC["ShowPortals"] = "On"
+					LeaMapsLC["PoiIconSize"] = 100
 					LeaMapsLC["ShowTravelOpposing"] = "Off"
 					LeaMapsLC["ShowSpiritHealers"] = "Off"
 					LeaMapsLC["ShowZoneCrossings"] = "On"
@@ -2983,7 +2993,12 @@
 			-- Elements
 			LeaMapsLC:LoadVarChk("ShowPointsOfInterest", "On")
 			LeaMapsLC:LoadVarChk("ShowDungeonIcons", "On")
-			LeaMapsLC:LoadVarChk("ShowTravelPoints", "On")
+			-- Keep the choice made with the old combined travel points option
+			local travel = LeaMapsDB["ShowTravelPoints"] == "Off" and "Off" or "On"
+			LeaMapsLC:LoadVarChk("ShowFlightPoints", travel)
+			LeaMapsLC:LoadVarChk("ShowBoatZeppTram", travel)
+			LeaMapsLC:LoadVarChk("ShowPortals", travel)
+			LeaMapsLC:LoadVarNum("PoiIconSize", 100, 50, 200)
 			LeaMapsLC:LoadVarChk("ShowTravelOpposing", "Off")
 			LeaMapsLC:LoadVarChk("ShowSpiritHealers", "Off")
 			LeaMapsLC:LoadVarChk("ShowZoneCrossings", "On")
@@ -3055,7 +3070,11 @@
 			-- Elements
 			LeaMapsDB["ShowPointsOfInterest"] = LeaMapsLC["ShowPointsOfInterest"]
 			LeaMapsDB["ShowDungeonIcons"] = LeaMapsLC["ShowDungeonIcons"]
-			LeaMapsDB["ShowTravelPoints"] = LeaMapsLC["ShowTravelPoints"]
+			LeaMapsDB["ShowTravelPoints"] = nil
+			LeaMapsDB["ShowFlightPoints"] = LeaMapsLC["ShowFlightPoints"]
+			LeaMapsDB["ShowBoatZeppTram"] = LeaMapsLC["ShowBoatZeppTram"]
+			LeaMapsDB["ShowPortals"] = LeaMapsLC["ShowPortals"]
+			LeaMapsDB["PoiIconSize"] = LeaMapsLC["PoiIconSize"]
 			LeaMapsDB["ShowTravelOpposing"] = LeaMapsLC["ShowTravelOpposing"]
 			LeaMapsDB["ShowSpiritHealers"] = LeaMapsLC["ShowSpiritHealers"]
 			LeaMapsDB["ShowZoneCrossings"] = LeaMapsLC["ShowZoneCrossings"]

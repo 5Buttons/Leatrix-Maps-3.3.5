@@ -258,7 +258,7 @@
 			{"FlightH", 63.3, 48.5, L["Trade Quarter"] .. ", " .. L["Undercity"], nil, tHTex, nil, nil},
 			{"Spirit", 67.9, 14.0, L["Spirit Healer"], nil, spTex, nil, nil},
 			{"Arrow", 66.2, 5.2, L["Tirisfal Glades"], nil, arTex, nil, nil, nil, nil, nil, 0, 21},
-			{"TravelH", 54.9, 11.3, L["Silvermoon City"], L["Orb of Translocation"], nil, nil, nil, nil, nil, nil, 0, 1954},
+			{"TravelH", 54.9, 11.3, L["Silvermoon City"], L["Orb of Translocation"], pHTex, nil, nil, nil, nil, nil, 0, 481},
 			{"TravelH", 85.3, 17.0, L["Blasted Lands"], L["Portal"], pHTex, nil, nil, nil, nil, nil, 0, 20},
 			{"Arrow", 46.7, 44.3, L["Sewers"], L["Leads to Tirisfal Glades"], arTex, nil, nil, nil, nil, nil, 1.6},
 			{"Arrow", 15.1, 31.9, L["Tirisfal Glades"], nil, arTex, nil, nil, nil, nil, nil, 6.1, 21},
@@ -277,7 +277,7 @@
 			{"Spirit", 44.3, 71.2, L["Spirit Healer"], nil, spTex, nil, nil},
 			{"Spirit", 60.0, 64.0, L["Spirit Healer"], nil, spTex, nil, nil},
 			{"Arrow", 48.7, 91.0, L["Ghostlands"], nil, arTex, nil, nil, nil, nil, nil, 3, 464},
-			{"Arrow", 56.7, 49.7, L["Silvermoon City"], nil, arTex, nil, nil, nil, nil, nil, 0.0, 1954},
+			{"Arrow", 56.7, 49.7, L["Silvermoon City"], nil, arTex, nil, nil, nil, nil, nil, 0.0, 481},
 			{"Arrow", 68.2, 88.1, L["Ghostlands"], L["Zeb'Sora"], arTex, nil, nil, nil, nil, nil, 3.3, 464},
 		},
 		--[[Ghostlands]] [464] = {
@@ -291,8 +291,8 @@
 			{"Arrow", 48.4, 13.2, L["Eversong Woods"], nil, arTex, nil, nil, nil, nil, nil, 0, 463},
 			{"Arrow", 77.7, 6.3, L["Eversong Woods"], nil, arTex, nil, nil, nil, nil, nil, 6.2, 463},
 		},
-		--[[Silvermoon City]] [1954] = {
-			{"TravelH", 49.5, 14.8, L["Undercity"], L["Orb of Translocation"], nil, nil, nil, nil, nil, nil, 0, 383},
+		--[[Silvermoon City]] [481] = {
+			{"TravelH", 49.5, 14.8, L["Undercity"], L["Orb of Translocation"], pHTex, nil, nil, nil, nil, nil, 0, 383},
 			{"Arrow", 72.6, 85.9, L["Eversong Woods"], nil, arTex, nil, nil, nil, nil, nil, 3.2, 463},
 		},
 
@@ -509,7 +509,7 @@
 			{"TravelA", 40.5, 81.7, L["Blasted Lands"], L["Portal"], pATex, nil, nil, nil, nil, nil, 0, 20},
 			{"Arrow", 84.8, 37.8, L["Teldrassil"], nil, arTex, nil, nil, nil, nil, nil, 5.5, 42},
 		},
-		--[[The Exodar]] [1947] = {
+		--[[The Exodar]] [472] = {
 			{"FlightA", 68.5, 63.7, L["The Exodar"] .. ", " .. L["Azuremyst Isle"], nil, tATex, nil, nil},
 			{"Arrow", 76.0, 55.5, L["Azuremyst Isle"], L["Seat of the Naaru"], arTex, nil, nil, nil, nil, nil, 4.5, 465},
 			{"Arrow", 35.0, 74.8, L["Azuremyst Isle"], L["The Vault of Lights"], arTex, nil, nil, nil, nil, nil, 0.9, 465},
@@ -520,8 +520,8 @@
 			{"Spirit", 39.2, 19.7, L["Spirit Healer"], nil, spTex, nil, nil},
 			{"Spirit", 47.2, 55.7, L["Spirit Healer"], nil, spTex, nil, nil},
 			{"Spirit", 77.7, 48.8, L["Spirit Healer"], nil, spTex, nil, nil},
-			{"Arrow", 36.9, 47.0, L["The Exodar"], L["Seat of the Naaru"], arTex, nil, nil, nil, nil, nil, 1.5, 1947},
-			{"Arrow", 24.7, 49.4, L["The Exodar"], L["The Vault of Lights"], arTex, nil, nil, nil, nil, nil, 5.8, 1947},
+			{"Arrow", 36.9, 47.0, L["The Exodar"], L["Seat of the Naaru"], arTex, nil, nil, nil, nil, nil, 1.5, 472},
+			{"Arrow", 24.7, 49.4, L["The Exodar"], L["The Vault of Lights"], arTex, nil, nil, nil, nil, nil, 5.8, 472},
 			{"Arrow", 42.5, 5.4, L["Bloodmyst Isle"], nil, arTex, nil, nil, nil, nil, nil, 0.2, 477},
 		},
 		--[[Bloodmyst Isle]] [477] = {
@@ -629,8 +629,8 @@
 			{"TravelN", 48.5, 42.0, L["Isle of Quel'Danas"], L["Portal"], pNTex, nil, nil, nil, nil, nil, 0, 500},
 			{"TravelA", 55.8, 36.5, L["Alliance Cities"], L["Darnassus"] .. ", " .. L["Stormwind"] .. ", " .. L["Ironforge"], pATex},
 			{"TravelH", 52.2, 52.9, L["Horde Cities"], L["Thunder Bluff"] .. ", " .. L["Orgrimmar"] .. ", " .. L["Undercity"], pHTex},
-			{"TravelA", 59.6, 46.7, L["The Exodar"], L["Portal"], pATex, nil, nil, nil, nil, nil, 0, 1947},
-			{"TravelH", 59.2, 48.4, L["Silvermoon City"], L["Portal"], pHTex, nil, nil, nil, nil, nil, 0, 1954},
+			{"TravelA", 59.6, 46.7, L["The Exodar"], L["Portal"], pATex, nil, nil, nil, nil, nil, 0, 472},
+			{"TravelH", 59.2, 48.4, L["Silvermoon City"], L["Portal"], pHTex, nil, nil, nil, nil, nil, 0, 481},
 			{"Arrow", 62.3, 7.9, L["Terokkar Forest"], nil, arTex, nil, nil, nil, nil, nil, 6.1, 479},
 			{"Arrow", 79.0, 57.5, L["Terokkar Forest"], nil, arTex, nil, nil, nil, nil, nil, 4, 479},
 			{"Arrow", 23.0, 49.5, L["Nagrand"], L["Aldor"], arTex, nil, nil, nil, nil, nil, 1.9, 478},
